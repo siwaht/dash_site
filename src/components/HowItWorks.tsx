@@ -50,7 +50,7 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section ref={sectionRef} id="services" aria-labelledby="services-heading" itemScope itemType="https://schema.org/Service" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-b from-light-primary via-light-secondary to-light-primary dark:from-dark-secondary dark:via-dark-primary dark:to-dark-secondary transition-colors relative overflow-hidden">
+    <section ref={sectionRef} id="how-it-works" aria-labelledby="services-heading" itemScope itemType="https://schema.org/Service" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-b from-light-primary via-light-secondary to-light-primary dark:from-dark-secondary dark:via-dark-primary dark:to-dark-secondary transition-colors relative overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="absolute top-10 right-10 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl" style={{ animation: 'float-elegant 15s ease-in-out infinite' }}></div>
         <div className="absolute bottom-20 left-10 w-80 h-80 bg-violet-500/5 rounded-full blur-3xl" style={{ animation: 'float-elegant 12s ease-in-out infinite 3s' }}></div>

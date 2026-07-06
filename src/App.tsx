@@ -12,7 +12,7 @@ import { VideoProvider } from './contexts/VideoContext';
 const Features = lazy(() => import('./components/Features'));
 const HowItWorks = lazy(() => import('./components/HowItWorks'));
 const UseCases = lazy(() => import('./components/UseCases'));
-const DemoForm = lazy(() => import('./components/DemoForm'));
+const ContactSection = lazy(() => import('./components/ContactSection'));
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 const AGUISection = lazy(() => import('./components/AGUISection'));
 const WorkflowSection = lazy(() => import('./components/WorkflowSection'));
@@ -98,7 +98,7 @@ function App() {
                     <Features />
                     <UseCases />
                     <FAQ />
-                    <DemoForm />
+                    <ContactSection />
                   </Suspense>
                 </main>
                 <Footer onOpenPrivacy={openPrivacy} />

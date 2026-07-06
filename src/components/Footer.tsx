@@ -56,7 +56,7 @@ export default function Footer({ onOpenPrivacy }: FooterProps) {
               <h4 className="font-bold text-white mb-6">Quick Links</h4>
               <ul className="space-y-4">
                 {[
-                  { label: 'Get Quote', href: '#' },
+                  { label: 'Contact Us', href: '#demo-form' },
                 ].map((item) => (
                   <li key={item.label}>
                     <a href={item.href} className="text-sm text-slate-400 hover:text-indigo-400 transition-colors relative group flex items-center justify-center md:justify-start gap-2">
