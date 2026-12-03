@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://agenticoslabs.com/sitemap.xml
 
-Sitemap: https://agenticoslabs.com/llms.txt
+Sitemap: https://dashboardx.co/sitemap.xml

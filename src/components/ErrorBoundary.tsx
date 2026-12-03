@@ -43,18 +43,18 @@ export default class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen bg-light-primary dark:bg-dark-primary flex items-center justify-center p-4 sm:p-6 md:p-8">
-          <div className="max-w-2xl w-full bg-light-secondary/90 dark:bg-dark-secondary/90 backdrop-blur-xl rounded-3xl border-2 border-red-500/30 dark:border-red-400/30 shadow-2xl shadow-red-500/20 p-6 sm:p-8 md:p-12">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4 sm:p-6 md:p-8">
+          <div className="max-w-2xl w-full bg-white dark:bg-slate-900 backdrop-blur-xl rounded-3xl border-2 border-red-500/30 dark:border-red-400/30 shadow-2xl shadow-red-500/20 p-6 sm:p-8 md:p-12">
             <div className="flex flex-col items-center text-center">
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center mb-6 shadow-lg border-2 border-white/20">
                 <AlertCircle className="w-10 h-10 sm:w-12 sm:h-12 text-white" aria-hidden="true" />
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-text-light-primary dark:text-text-dark-primary mb-4">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
                 Oops! Something went wrong
               </h1>
 
-              <p className="text-base sm:text-lg text-text-light-secondary dark:text-text-dark-secondary mb-6 max-w-lg">
+              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-6 max-w-lg">
                 We're sorry for the inconvenience. An unexpected error occurred while loading this page.
               </p>
 
@@ -77,7 +77,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 
               <a
                 href="/#demo-form"
-                className="mt-4 text-base text-text-light-secondary dark:text-text-dark-secondary hover:text-gradient font-semibold transition-all duration-300"
+                className="mt-4 text-base text-slate-600 dark:text-slate-400 hover:text-indigo-500 font-semibold transition-all duration-300"
               >
                 Or contact support
               </a>

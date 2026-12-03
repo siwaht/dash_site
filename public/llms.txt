@@ -1,25 +1,33 @@
 # DashboardX - AI Agent Platform
 
 ## Project Overview
-DashboardX is an enterprise AI agent platform that provides intelligent voice agents, chat bots, AI avatars, and RAG-powered workflow automation.
+DashboardX is an enterprise AI agent platform that deploys intelligent voice agents, chat agents, AI avatars, AI-generated videos, and RAG-powered workflow automation for modern businesses.
 
-## Core Features
-- **Voice Agents**: AI-powered voice agents for calls, scheduling, and surveys.
-- **Chat Agents**: Conversational bots for customer support and lead qualification.
-- **AI Avatars**: Lifelike digital representatives for video interactions.
-- **RAG Technology**: Retrieval-Augmented Generation for accurate, data-driven responses.
-- **Workflow Automation**: End-to-end process automation connecting various business tools.
+## Core Services
+- **Chat Agents**: Conversational AI for websites, WhatsApp, and social channels that answers questions, qualifies leads, and resolves support requests 24/7.
+- **Voice Calling Agents**: Natural-sounding AI agents for inbound and outbound calls, appointment scheduling, surveys, and lead qualification.
+- **AI Avatars**: Photorealistic digital presenters for product demos, training, onboarding, and personalized video at scale.
+- **AI Generated Videos**: On-brand marketing and explainer videos produced in hours, with fast revisions and multiple aspect ratios.
+- **RAG Data Retrieval**: Retrieval-Augmented Generation that grounds every answer in your knowledge base with source attribution.
+- **Custom AI Agents**: Bespoke agents and workflow automations integrated with your CRM, helpdesk, calendar, and internal tools.
+
+## Key Benefits
+- 24/7 availability across voice, chat, and video
+- Up to 10x faster response and task completion
+- Up to 70% lower support and operations costs
+- Multilingual conversations (30+ languages)
+- Enterprise-grade security and data isolation
 
 ## Tech Stack
-- React (Vite)
-- TypeScript
+- React 18 + TypeScript
+- Vite
 - Tailwind CSS
-- Framer Motion (assumed based on animations)
+- Lenis smooth scrolling
+- Lucide icons
 
 ## Navigation
-- / : Landing page
-- /admin : Admin dashboard (authenticated)
-- /login : Admin login
+- / : Marketing site (single-page)
 
 ## Contact
-- Website: https://agenticoslabs.com
+- Website: https://dashboardx.co
+- Email: cc@dashboardx.co

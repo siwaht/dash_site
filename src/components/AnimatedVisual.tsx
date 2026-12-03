@@ -1,16 +1,24 @@
 import { BarChart3, PieChart, Users, TrendingUp, Target, ArrowUpRight } from 'lucide-react';
 import { useEffect, useState, useRef, useCallback } from 'react';
 
+const FULL_TEXT = 'Generate Q4 marketing performance report...';
+const TYPING_SPEED_MS = 45;
+const RESULTS_DELAY_MS = 450;
+const LOOP_DELAY_MS = 8000;
+
 export default function AnimatedVisual() {
   const [typedText, setTypedText] = useState('');
   const [showResults, setShowResults] = useState(false);
   const [animationKey, setAnimationKey] = useState(0);
-  const fullText = 'Generate Q4 marketing performance report...';
+  const containerRef = useRef<HTMLDivElement>(null);
   const isAnimatingRef = useRef(false);
-  const timersRef = useRef<NodeJS.Timeout[]>([]);
+  const timersRef = useRef<number[]>([]);
 
   const clearAllTimers = useCallback(() => {
-    timersRef.current.forEach(timer => clearTimeout(timer));
+    timersRef.current.forEach(id => {
+      window.clearTimeout(id);
+      window.clearInterval(id);
+    });
     timersRef.current = [];
   }, []);
 
@@ -19,45 +27,60 @@ export default function AnimatedVisual() {
 
     isAnimatingRef.current = true;
     setTypedText('');
+    setShowResults(false);
 
     let currentIndex = 0;
-    const typingInterval = setInterval(() => {
-      if (currentIndex <= fullText.length) {
-        setTypedText(fullText.slice(0, currentIndex));
-        currentIndex++;
+    const typingInterval = window.setInterval(() => {
+      if (currentIndex <= FULL_TEXT.length) {
+        setTypedText(FULL_TEXT.slice(0, currentIndex));
+        currentIndex += 1;
       } else {
-        clearInterval(typingInterval);
-        const showTimer = setTimeout(() => {
+        window.clearInterval(typingInterval);
+        const showTimer = window.setTimeout(() => {
           setShowResults(true);
           setAnimationKey(prev => prev + 1);
-        }, 500);
+        }, RESULTS_DELAY_MS);
         timersRef.current.push(showTimer);
       }
-    }, 50);
+    }, TYPING_SPEED_MS);
 
-    // Track the interval for cleanup
-    const intervalId = typingInterval as unknown as NodeJS.Timeout;
-    timersRef.current.push(intervalId);
+    timersRef.current.push(typingInterval);
 
-    const resetTimer = setTimeout(() => {
+    const resetTimer = window.setTimeout(() => {
       isAnimatingRef.current = false;
       startAnimation();
-    }, 8000);
+    }, LOOP_DELAY_MS);
 
     timersRef.current.push(resetTimer);
-  }, [fullText]);
+  }, []);
 
   useEffect(() => {
-    startAnimation();
+    const element = containerRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startAnimation();
+        } else {
+          clearAllTimers();
+          isAnimatingRef.current = false;
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(element);
 
     return () => {
+      observer.disconnect();
       clearAllTimers();
       isAnimatingRef.current = false;
     };
   }, [startAnimation, clearAllTimers]);
 
   return (
-    <div className="w-full max-w-5xl mx-auto mt-6 sm:mt-8 md:mt-12 bg-gradient-to-br from-slate-950 to-indigo-950 border border-indigo-900/50 rounded-xl sm:rounded-2xl relative shadow-2xl overflow-hidden min-h-[500px] flex flex-col">
+    <div ref={containerRef} className="w-full max-w-5xl mx-auto mt-6 sm:mt-8 md:mt-12 bg-gradient-to-br from-slate-950 to-indigo-950 border border-indigo-900/50 rounded-xl sm:rounded-2xl relative shadow-2xl overflow-hidden min-h-[500px] flex flex-col">
       <div className="w-[95%] sm:w-[93%] mx-auto relative z-10 py-3 sm:py-4 md:py-6">
         {/* Input Bar */}
         <div className="bg-slate-900/80 backdrop-blur-md text-slate-100 px-3 sm:px-6 py-3 sm:py-4 rounded-xl text-left border border-indigo-500/30 shadow-lg font-mono text-xs sm:text-sm flex items-center gap-3">

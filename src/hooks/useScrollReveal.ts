@@ -12,29 +12,44 @@ export function useScrollReveal({
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const reveals = Array.from(section.querySelectorAll<HTMLElement>('.scroll-reveal'));
+    if (reveals.length === 0) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      reveals.forEach(element => element.classList.add('revealed'));
+      return;
+    }
+
+    const timeouts: number[] = [];
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const reveals = entry.target.querySelectorAll('.scroll-reveal');
-            reveals.forEach((el, index) => {
-              setTimeout(() => {
-                el.classList.add('revealed');
-              }, index * staggerDelay);
-            });
-            // Reveal animation only needs to run once per section
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+
+          reveals.forEach((element, index) => {
+            timeouts.push(
+              window.setTimeout(() => element.classList.add('revealed'), index * staggerDelay)
+            );
+          });
+
+          observer.unobserve(entry.target);
         });
       },
       { threshold }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(section);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      timeouts.forEach(id => window.clearTimeout(id));
+    };
   }, [threshold, staggerDelay]);
 
   return sectionRef;

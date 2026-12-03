@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { X } from 'lucide-react';
 
 interface PrivacyPolicyProps {
@@ -5,63 +6,84 @@ interface PrivacyPolicyProps {
 }
 
 export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacy-title"
+    >
       <div
-        className="bg-light-primary dark:bg-dark-primary border-2 border-brand-slate-light/30 dark:border-brand-slate/30 rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-4xl max-h-[95vh] sm:max-h-[90vh] md:max-h-[85vh] overflow-hidden flex flex-col animate-in zoom-in-95 duration-300"
+        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-4xl max-h-[95vh] sm:max-h-[90vh] md:max-h-[85vh] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between p-4 sm:p-5 md:p-6 border-b-2 border-brand-slate-light/30 dark:border-brand-slate/30 bg-gradient-to-r from-light-secondary to-light-primary dark:from-dark-secondary dark:to-dark-primary sticky top-0 z-10">
-          <h1 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-gradient">
+        <div className="flex items-center justify-between p-4 sm:p-5 md:p-6 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] sticky top-0 z-10">
+          <h1 id="privacy-title" className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-gradient">
             Privacy Policy
           </h1>
           <button
             onClick={onClose}
-            className="w-10 h-10 min-w-[40px] min-h-[40px] sm:w-11 sm:h-11 sm:min-w-[44px] sm:min-h-[44px] rounded-xl bg-light-secondary/50 dark:bg-dark-tertiary/50 hover:bg-gradient-to-br hover:from-brand-teal-mid/20 hover:to-brand-emerald-mid/20 border-2 border-brand-slate-light/30 dark:border-brand-slate/30 hover:border-brand-teal-mid flex items-center justify-center transition-all duration-300 hover:scale-110 hover:rotate-90 group flex-shrink-0"
-            aria-label="Close"
+            className="w-10 h-10 min-w-[40px] min-h-[40px] sm:w-11 sm:h-11 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 hover:border-indigo-400 flex items-center justify-center transition-all duration-300 group flex-shrink-0"
+            aria-label="Close privacy policy"
           >
-            <X className="w-5 h-5 text-text-light-secondary dark:text-text-dark-secondary group-hover:text-brand-teal-mid transition-colors" />
+            <X className="w-5 h-5 text-slate-500 dark:text-slate-400 group-hover:text-indigo-500 transition-colors" />
           </button>
         </div>
 
-        <div className="overflow-y-auto p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-5 md:space-y-6 text-text-light-secondary dark:text-text-dark-secondary">
+        <div className="overflow-y-auto p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-5 md:space-y-6 text-slate-600 dark:text-slate-400">
           <p className="text-sm">
-            <strong>Last Updated:</strong> {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+            <strong>Last Updated:</strong> December 3, 2026
           </p>
 
           <section>
-            <h2 className="font-display text-lg sm:text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-2 sm:mb-3">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 sm:mb-3">
               1. Introduction
             </h2>
             <p className="mb-3">
-              Welcome to DashboardX ("we," "our," or "us"). DashboardX.co operates an AI-powered data analysis platform utilizing Agentic RAG (Retrieval-Augmented Generation) technology and AG UI (Agentic GUI) to help enterprises analyze and visualize their data.
+              Welcome to DashboardX ("we," "our," or "us"). DashboardX.co provides an enterprise AI agent platform for deploying voice calling agents, chat agents, AI avatars, AI-generated videos, and retrieval-augmented workflow automation.
             </p>
             <p>
-              We understand that enterprise data is highly sensitive and confidential. This Privacy Policy explains how we collect, use, protect, and handle your information when you use our services. We are committed to maintaining the highest standards of data security and privacy.
+              We understand that business and customer data is sensitive. This Privacy Policy explains what information we collect, how we use and protect it, and the choices you have when you use our website and services.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               2. Information We Collect
             </h2>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
-              2.1 Enterprise Data
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
+              2.1 Business & Conversation Data
             </h3>
             <p className="mb-2">
-              When you use DashboardX, you may upload, integrate, or connect various types of enterprise data including:
+              When you use DashboardX, you may upload, integrate, or connect several types of business data, including:
             </p>
             <ul className="list-disc pl-5 space-y-1 mb-3">
-              <li>Business documents and files</li>
-              <li>Database contents and schemas</li>
-              <li>Analytics and performance metrics</li>
-              <li>Internal communications and reports</li>
-              <li>Customer and operational data</li>
-              <li>Any other proprietary business information you choose to analyze through our platform</li>
+              <li>Knowledge base articles, documents, and website content</li>
+              <li>Call recordings, transcripts, and chat conversation logs</li>
+              <li>CRM records, calendars, and scheduling data</li>
+              <li>Customer contact details and support history</li>
+              <li>Analytics, performance metrics, and agent training feedback</li>
+              <li>Any other business information you choose to connect to your AI agents</li>
             </ul>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
               2.2 Account Information
             </h3>
             <ul className="list-disc pl-5 space-y-1 mb-3">
@@ -72,7 +94,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
               <li>Billing and payment information</li>
             </ul>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
               2.3 Usage Data
             </h3>
             <ul className="list-disc pl-5 space-y-1 mb-3">
@@ -85,34 +107,34 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               3. How We Use Your Information
             </h2>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
               3.1 Service Delivery
             </h3>
             <ul className="list-disc pl-5 space-y-1 mb-3">
-              <li>Process and analyze your data using our Agentic RAG technology</li>
-              <li>Generate visual insights through AG UI</li>
-              <li>Provide real-time data analysis and recommendations</li>
-              <li>Maintain and improve platform performance</li>
+              <li>Ground AI agents in your content using retrieval-augmented generation</li>
+              <li>Handle voice, chat, avatar, and video interactions on your behalf</li>
+              <li>Route conversations, book appointments, and trigger workflows</li>
+              <li>Provide analytics, quality monitoring, and service improvements</li>
             </ul>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
               3.2 Critical Commitment: Data Isolation
             </h3>
-            <p className="font-semibold bg-light-secondary dark:bg-dark-secondary p-3 rounded-lg border-l-4 border-brand-teal-mid">
-              Your enterprise data is NEVER used to train AI models, is NEVER shared across organizations, and is NEVER accessible to other customers. Each organization's data remains completely isolated and is used solely for that organization's analysis purposes.
+            <p className="font-semibold bg-slate-100 dark:bg-white/[0.03] p-3 rounded-lg border-l-4 border-indigo-500">
+              Your business and customer data is NEVER used to train shared AI models, is NEVER shared across organizations, and is NEVER accessible to other customers. Each organization's data remains completely isolated and is used solely to deliver and improve that organization's AI agents.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               4. Data Security and Protection
             </h2>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
               4.1 Encryption
             </h3>
             <ul className="list-disc pl-5 space-y-1 mb-3">
@@ -122,7 +144,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
               <li>Secure API communications</li>
             </ul>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
               4.2 Access Controls
             </h3>
             <ul className="list-disc pl-5 space-y-1 mb-3">
@@ -133,7 +155,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
               <li>Automatic session timeouts</li>
             </ul>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
               4.3 Infrastructure Security
             </h3>
             <ul className="list-disc pl-5 space-y-1 mb-3">
@@ -146,7 +168,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               5. Data Retention and Deletion
             </h2>
             <p className="mb-2">
@@ -161,18 +183,18 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               6. Data Sharing and Disclosure
             </h2>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
               6.1 We Do NOT Share Your Enterprise Data
             </h3>
             <p className="mb-3">
               Your enterprise data analyzed through DashboardX is NEVER sold, shared, or disclosed to third parties for marketing or any other purposes.
             </p>
 
-            <h3 className="font-display text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-2 mt-3">
+            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2 mt-3">
               6.2 Limited Exceptions
             </h3>
             <p className="mb-2">We may disclose information only in these specific circumstances:</p>
@@ -186,7 +208,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               7. Your Rights and Controls
             </h2>
             <p className="mb-2">You have the following rights regarding your data:</p>
@@ -202,7 +224,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               8. Compliance and Certifications
             </h2>
             <p className="mb-2">DashboardX complies with:</p>
@@ -216,7 +238,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               9. International Data Transfers
             </h2>
             <p className="mb-2">
@@ -230,7 +252,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               10. Cookies and Tracking Technologies
             </h2>
             <p className="mb-2">
@@ -248,7 +270,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               11. Children's Privacy
             </h2>
             <p>
@@ -257,7 +279,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               12. Changes to This Privacy Policy
             </h2>
             <p className="mb-2">
@@ -274,19 +296,19 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-text-light-primary dark:text-text-dark-primary mb-3">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">
               13. Contact Us
             </h2>
             <p className="mb-3">
               If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:
             </p>
-            <div className="bg-light-secondary dark:bg-dark-secondary p-4 rounded-lg border-2 border-brand-slate-light/30 dark:border-brand-slate/30">
+            <div className="bg-slate-100 dark:bg-white/[0.03] p-4 rounded-lg border-2 border-slate-200 dark:border-white/10">
               <p className="mb-2"><strong>DashboardX Privacy Team</strong></p>
               <p>Email: cc@dashboardx.co</p>
             </div>
           </section>
 
-          <section className="pt-6 border-t-2 border-brand-slate-light/30 dark:border-brand-slate/30">
+          <section className="pt-6 border-t-2 border-slate-200 dark:border-white/10">
             <p className="text-sm italic">
               By using DashboardX, you acknowledge that you have read, understood, and agree to be bound by this Privacy Policy. We are committed to protecting your enterprise data with the highest standards of security and confidentiality.
             </p>

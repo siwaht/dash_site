@@ -55,7 +55,7 @@ const NODES: WorkflowNode[] = [
     id: 'llm',
     icon: Brain,
     label: 'LLM',
-    sublabel: 'GPT-4',
+    sublabel: 'Reasoning',
     desktop: { x: 25, y: 75 },
     mobile: { x: 20, y: 62 },
     type: 'service',
@@ -122,7 +122,7 @@ export default function AIAgentArchitecture() {
   const [currentStageLabel, setCurrentStageLabel] = useState('');
   const [isMobile, setIsMobile] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const animationTimers = useRef<NodeJS.Timeout[]>([]);
+  const animationTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const isAnimatingRef = useRef(false);
 
   useEffect(() => {
